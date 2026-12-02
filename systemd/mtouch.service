@@ -1,0 +1,12 @@
+[Unit]
+Description=TSTP MTouch userspace touch driver (Raspberry Pi 5 USB workaround)
+After=systemd-udevd.service
+
+[Service]
+ExecStartPre=/sbin/modprobe uinput
+ExecStart=/usr/bin/python3 /usr/local/bin/mtouch-driver
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
